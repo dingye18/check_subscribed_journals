@@ -1,0 +1,26 @@
+[project]
+name = "check-journals"
+version = "0.1.0"
+description = "Read iCloud unread emails from academic journal alerts and surface papers matching your interest tags via an LLM."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { file = "LICENSE" }
+dependencies = [
+    "openai>=1.30",
+    "pydantic>=2.6",
+    "PyYAML>=6.0",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "python-dotenv>=1.0",
+    "tenacity>=8.2",
+]
+
+[project.scripts]
+check-journals = "check_journals.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["check_journals*"]

@@ -1,0 +1,40 @@
+imap:
+  host: imap.mail.me.com
+  port: 993
+  username: you@icloud.com
+  mailbox: INBOX
+  since_days: 7
+
+senders:
+  # Each rule: { match: <substring of From header (case-insensitive)>, parser: <key> }
+  # Omitting `parser` falls back to senders.fallback_parser.
+  allowlist:
+    - { match: "@acs.org",                          parser: acs }
+    - { match: "alerts@nature.com",                 parser: nature }
+    - { match: "@springernature.com",               parser: springer }
+    - { match: "@wiley.com",                        parser: wiley }
+    - { match: "@sciencedirect.com",                parser: sciencedirect }
+    - { match: "scholaralerts-noreply@google.com",  parser: google_scholar }
+    - { match: "@rsc.org" }
+  fallback_parser: generic_llm
+
+interests:
+  tags:
+    - "single-atom catalysts"
+    - "electrocatalytic CO2 reduction"
+    - "operando X-ray absorption spectroscopy"
+  description: >
+    Short free-text description of your research focus. The classifier uses this
+    alongside the tags to judge relevance.
+
+llm:
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  temperature: 0.0
+  request_timeout_s: 60
+  max_retries: 3
+  score_threshold: 0.6
+
+output:
+  group_by: journal           # journal | tag | none
+  include_unmatched_summary: true
